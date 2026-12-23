@@ -1,4 +1,3 @@
-
 # Bee Haven | An Azure data pipeline for beehive sensors
 
 **How does bee traffic change with local weather?** To prepare for that analysis, I built a pipeline that brings together four sensor feeds from a hive in Schwartau, Germany, and hourly observations from the [Bright Sky weather API](https://brightsky.dev/).
@@ -29,8 +28,8 @@ The archived run covers **January 2017 through May 2019**. The weather data cont
 
 ### Silver · Prepare the time series
 
-1. [Hive sensor notebook](notebooks/01-hive.ipynb) splits the flow export into departures and arrivals, converts local Berlin timestamps to UTC, and joins the two series on timestamp. It writes one Parquet file per sensor feed.
-2. [Weather notebook](notebooks/02-weather.ipynb) keeps each month's start inclusive and its end exclusive so the same boundary hour cannot appear twice. It preserves the distance to the reporting station for each variable, including readings from fallback stations.
+1. [Hive sensor notebook](01-hive.ipynb) splits the flow export into departures and arrivals, converts local Berlin timestamps to UTC, and joins the two series on timestamp. It writes one Parquet file per sensor feed.
+2. [Weather notebook](02-weather.ipynb) keeps each month's start inclusive and its end exclusive so the same boundary hour cannot appear twice. It preserves the distance to the reporting station for each variable, including readings from fallback stations.
 3. The weather notebook compares the result with an hourly UTC calendar. Duplicate timestamps stop the export. Missing hours are reported and left unfilled.
 
 ### Gold · Proposed analysis
@@ -39,7 +38,7 @@ The next step is to aggregate arrivals and departures by UTC hour, then left-joi
 
 ## Run locally
 
-The repository includes the two Python notebooks and the [architecture diagram](assets/bee-haven.png). The Azure Data Factory configuration is documented above. A deployable Azure template, raw sensor exports and generated datasets are outside this repository.
+The repository includes the two Python notebooks and the [architecture diagram](azure-data-factory.jpg). The Azure Data Factory configuration is documented above. A deployable Azure template, raw sensor exports and generated datasets are outside this repository.
 
 ### 1. Prepare the inputs
 
@@ -68,12 +67,12 @@ python -m jupyter lab
 
 ### 3. Run the notebooks in order
 
-Open each notebook with `notebooks/` as its working directory. Run all cells in the first notebook before starting the second. The weather requests require internet access.
+Open each notebook from the repository root. Run all cells in the first notebook before starting the second. The weather requests require internet access.
 
 | Notebook | Output directories |
 | --- | --- |
-| [01-hive.ipynb](notebooks/01-hive.ipynb) | `silver/cleaned/` |
-| [02-weather.ipynb](notebooks/02-weather.ipynb) | `bronze/archive/weather/` and `silver/processing/weather/` |
+| [01-hive.ipynb](01-hive.ipynb) | `silver/cleaned/` |
+| [02-weather.ipynb](02-weather.ipynb) | `bronze/archive/weather/` and `silver/processing/weather/` |
 
 ## Assumptions to check before reuse
 
