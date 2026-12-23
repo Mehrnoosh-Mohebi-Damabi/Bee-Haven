@@ -5,6 +5,7 @@
 
 The main challenge was time alignment. The hive recorded arrivals and departures in separate blocks, its sensors sampled at different rates, and the weather API returned overlapping month boundaries. I used Azure Data Factory to archive sensor exports and Python to prepare five Parquet tables with UTC timestamps.
 
+![Azure Data Factory Architecture](azure-data-factory.jpg)
 
 ## What the pipeline produced
 
